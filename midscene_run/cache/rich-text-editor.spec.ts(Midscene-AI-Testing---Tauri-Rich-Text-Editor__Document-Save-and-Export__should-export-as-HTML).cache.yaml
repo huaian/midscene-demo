@@ -1,0 +1,38 @@
+midsceneVersion: 0.20.1
+cacheId: >-
+  rich-text-editor.spec.ts(Midscene-AI-Testing---Tauri-Rich-Text-Editor__Document-Save-and-Export__should-export-as-HTML)
+caches:
+  - type: plan
+    prompt: click on the text editor area
+    yamlWorkflow: |
+      tasks:
+        - name: click on the text editor area
+          flow:
+            - aiTap: The text editor area where users can start writing
+  - type: plan
+    prompt: type "Export test content" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: type "Export test content" in the editor
+          flow:
+            - aiInput: Export test content
+              locate: The main text editing area
+  - type: locate
+    prompt: Export HTML button
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/header[1]/div[1]/div[2]/button[3][normalize-space()="Export
+        HTML"]
+  - type: plan
+    prompt: click the Export HTML button
+    yamlWorkflow: |
+      tasks:
+        - name: click the Export HTML button
+          flow:
+            - aiTap: The 'Export HTML' button
+  - type: locate
+    prompt: The 'Export HTML' button
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/header[1]/div[1]/div[2]/button[3][normalize-space()="Export
+        HTML"]

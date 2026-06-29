@@ -1,0 +1,58 @@
+midsceneVersion: 0.20.1
+cacheId: >-
+  rich-text-editor.spec.ts(Midscene-AI-Testing---Tauri-Rich-Text-Editor__Media-Elements__should-insert-a-link-via-dialog)
+caches:
+  - type: plan
+    prompt: click on the text editor area
+    yamlWorkflow: |
+      tasks:
+        - name: click on the text editor area
+          flow:
+            - aiTap: The text editor area where content can be written
+  - type: plan
+    prompt: type "Midscene Documentation" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: type "Midscene Documentation" in the editor
+          flow:
+            - aiInput: Midscene Documentation
+              locate: The main text editing area
+  - type: locate
+    prompt: The text 'Midscene Documentation' in the editor
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[2]/div[1]/div[1]/p[1]/text()[1][normalize-space()="Midscene
+        Documentation"]
+  - type: plan
+    prompt: select the text "Midscene Documentation" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: select the text "Midscene Documentation" in the editor
+          flow:
+            - aiTap: The text 'Midscene Documentation' in the editor
+  - type: locate
+    prompt: The Link button in the toolbar
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[1]/div[5]/button[1][normalize-space()="🔗
+        Link"]
+  - type: plan
+    prompt: click the Link button in the toolbar
+    yamlWorkflow: |
+      tasks:
+        - name: click the Link button in the toolbar
+          flow:
+            - aiTap: The Link button in the toolbar
+  - type: locate
+    prompt: The Link button in the toolbar
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[1]/div[5]/button[1][normalize-space()="🔗
+        Link"]
+  - type: plan
+    prompt: click the Link button
+    yamlWorkflow: |
+      tasks:
+        - name: click the Link button
+          flow:
+            - aiTap: The Link button in the toolbar

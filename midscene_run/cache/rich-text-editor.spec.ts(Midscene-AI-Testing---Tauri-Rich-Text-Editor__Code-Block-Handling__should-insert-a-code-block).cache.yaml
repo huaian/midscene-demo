@@ -1,0 +1,45 @@
+midsceneVersion: 0.20.1
+cacheId: >-
+  rich-text-editor.spec.ts(Midscene-AI-Testing---Tauri-Rich-Text-Editor__Code-Block-Handling__should-insert-a-code-block)
+caches:
+  - type: plan
+    prompt: click on the text editor area
+    yamlWorkflow: |
+      tasks:
+        - name: click on the text editor area
+          flow:
+            - aiTap: The text editor area where content can be written
+  - type: plan
+    prompt: type "console.log("Hello from Midscene!");" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: type "console.log("Hello from Midscene!");" in the editor
+          flow:
+            - aiInput: console.log("Hello from Midscene!");
+              locate: The main text editing area
+  - type: locate
+    prompt: The text 'console.log("Hello from Midscene!");' in the editor
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[2]/div[1]/div[1]/p[1]/text()[1][normalize-space()="console.log("Hello
+        from Midscene!");"]
+  - type: plan
+    prompt: select the text "console.log("Hello from Midscene!");" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: select the text "console.log("Hello from Midscene!");" in the editor
+          flow:
+            - aiTap: The text 'console.log("Hello from Midscene!");' in the editor
+  - type: locate
+    prompt: The Code Block button in the toolbar
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[1]/div[3]/button[5][normalize-space()="{
+        }"]
+  - type: plan
+    prompt: click the Code Block button in the toolbar
+    yamlWorkflow: |
+      tasks:
+        - name: click the Code Block button in the toolbar
+          flow:
+            - aiTap: The Code Block button in the toolbar

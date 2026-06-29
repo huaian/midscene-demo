@@ -1,0 +1,69 @@
+midsceneVersion: 0.20.1
+cacheId: >-
+  rich-text-editor.spec.ts(Midscene-AI-Testing---Tauri-Rich-Text-Editor__Text-Formatting-with-AI-Toolbar-Actions__should-apply-multiple-formatting-styles)
+caches:
+  - type: plan
+    prompt: click on the text editor area
+    yamlWorkflow: |
+      tasks:
+        - name: click on the text editor area
+          flow:
+            - aiTap: The text editor area where users can start writing
+  - type: plan
+    prompt: type "Bold and Italic text" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: type "Bold and Italic text" in the editor
+          flow:
+            - aiInput: Bold and Italic text
+              locate: The main text editing area
+  - type: locate
+    prompt: The text 'Bold and Italic text' in the editor
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[2]/div[1]/div[1]/p[1]/text()[1][normalize-space()="Bold
+        and Italic text"]
+  - type: plan
+    prompt: >-
+      triple click on the text "Bold and Italic text" in the editor to select it
+      all
+    yamlWorkflow: |
+      tasks:
+        - name: >-
+            triple click on the text "Bold and Italic text" in the editor to select it
+            all
+          flow:
+            - aiTap: The text 'Bold and Italic text' in the editor
+            - sleep: 100
+  - type: locate
+    prompt: The Bold button in the toolbar
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/button[1][normalize-space()="B"]
+  - type: plan
+    prompt: click the Bold button in the toolbar
+    yamlWorkflow: |
+      tasks:
+        - name: click the Bold button in the toolbar
+          flow:
+            - aiTap: The Bold button in the toolbar
+  - type: plan
+    prompt: triple click on the text in the editor to select it all
+    yamlWorkflow: |
+      tasks:
+        - name: triple click on the text in the editor to select it all
+          flow:
+            - aiTap: The text area in the editor
+            - sleep: 100
+  - type: locate
+    prompt: The Italic button in the toolbar
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/button[2][normalize-space()="I"]
+  - type: plan
+    prompt: click the Italic button in the toolbar
+    yamlWorkflow: |
+      tasks:
+        - name: click the Italic button in the toolbar
+          flow:
+            - aiTap: The Italic button in the toolbar

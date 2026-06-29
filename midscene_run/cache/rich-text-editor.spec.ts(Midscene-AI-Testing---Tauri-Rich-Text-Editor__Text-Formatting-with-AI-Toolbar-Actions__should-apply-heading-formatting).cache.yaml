@@ -1,0 +1,72 @@
+midsceneVersion: 0.20.1
+cacheId: >-
+  rich-text-editor.spec.ts(Midscene-AI-Testing---Tauri-Rich-Text-Editor__Text-Formatting-with-AI-Toolbar-Actions__should-apply-heading-formatting)
+caches:
+  - type: plan
+    prompt: click on the text editor area
+    yamlWorkflow: |
+      tasks:
+        - name: click on the text editor area
+          flow:
+            - aiTap: The text editor area where content can be written
+  - type: plan
+    prompt: type "Welcome to Midscene Testing" in the editor and press Enter
+    yamlWorkflow: |
+      tasks:
+        - name: type "Welcome to Midscene Testing" in the editor and press Enter
+          flow:
+            - aiInput: Welcome to Midscene Testing
+              locate: The main text editing area
+            - aiKeyboardPress: Enter
+  - type: plan
+    prompt: >-
+      type "This is a demonstration of Midscene automated testing for a Tauri
+      rich text editor application." in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: >-
+            type "This is a demonstration of Midscene automated testing for a Tauri
+            rich text editor application." in the editor
+          flow:
+            - aiInput: >-
+                This is a demonstration of Midscene automated testing for a Tauri rich
+                text editor application.
+              locate: The main text editing area
+  - type: plan
+    prompt: type "Welcome to Midscene Testing" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: type "Welcome to Midscene Testing" in the editor
+          flow:
+            - aiInput: Welcome to Midscene Testing
+              locate: The main text editing area
+  - type: locate
+    prompt: The text 'Welcome to Midscene Testing' in the editor
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[2]/div[1]/div[1]/p[1]/text()[1][normalize-space()="Welcome
+        to Midscene Testing"]
+  - type: plan
+    prompt: >-
+      triple click on the text "Welcome to Midscene Testing" in the editor to
+      select the entire line
+    yamlWorkflow: |
+      tasks:
+        - name: >-
+            triple click on the text "Welcome to Midscene Testing" in the editor to
+            select the entire line
+          flow:
+            - aiTap: The text 'Welcome to Midscene Testing' in the editor
+            - sleep: 100
+  - type: locate
+    prompt: The H1 button in the toolbar
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[1]/div[2]/button[1][normalize-space()="H1"]
+  - type: plan
+    prompt: click the H1 button in the toolbar
+    yamlWorkflow: |
+      tasks:
+        - name: click the H1 button in the toolbar
+          flow:
+            - aiTap: The H1 button in the toolbar

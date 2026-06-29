@@ -1,0 +1,24 @@
+midsceneVersion: 0.20.1
+cacheId: >-
+  rich-text-editor.spec.ts(Midscene-AI-Testing---Tauri-Rich-Text-Editor__Table-Operations__should-insert-a-table)
+caches:
+  - type: plan
+    prompt: click on the text editor area
+    yamlWorkflow: |
+      tasks:
+        - name: click on the text editor area
+          flow:
+            - aiTap: The text editor area where content can be written
+  - type: locate
+    prompt: The Table button in the toolbar
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[1]/div[5]/button[3][normalize-space()="📊
+        Table"]
+  - type: plan
+    prompt: click the Table button in the toolbar
+    yamlWorkflow: |
+      tasks:
+        - name: click the Table button in the toolbar
+          flow:
+            - aiTap: The Table button in the toolbar

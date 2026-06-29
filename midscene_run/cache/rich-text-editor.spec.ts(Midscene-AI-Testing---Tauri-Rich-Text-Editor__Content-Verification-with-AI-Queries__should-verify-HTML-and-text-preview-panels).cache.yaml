@@ -1,0 +1,19 @@
+midsceneVersion: 0.20.1
+cacheId: >-
+  rich-text-editor.spec.ts(Midscene-AI-Testing---Tauri-Rich-Text-Editor__Content-Verification-with-AI-Queries__should-verify-HTML-and-text-preview-panels)
+caches:
+  - type: plan
+    prompt: click on the text editor area
+    yamlWorkflow: |
+      tasks:
+        - name: click on the text editor area
+          flow:
+            - aiTap: The text editor area where content can be written
+  - type: plan
+    prompt: type "Preview test content" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: type "Preview test content" in the editor
+          flow:
+            - aiInput: Preview test content
+              locate: The main text editing area

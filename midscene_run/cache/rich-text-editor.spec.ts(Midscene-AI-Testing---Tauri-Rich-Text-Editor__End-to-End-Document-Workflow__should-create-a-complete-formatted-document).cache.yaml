@@ -1,0 +1,160 @@
+midsceneVersion: 0.20.1
+cacheId: >-
+  rich-text-editor.spec.ts(Midscene-AI-Testing---Tauri-Rich-Text-Editor__End-to-End-Document-Workflow__should-create-a-complete-formatted-document)
+caches:
+  - type: locate
+    prompt: The document title area labeled 'Untitled Document'
+    xpaths:
+      - /html/body/div[1]/div[1]/header[1]/div[1]/div[1]/input[1]
+  - type: locate
+    prompt: The document title input area
+    xpaths:
+      - /html/body/div[1]/div[1]/header[1]/div[1]/div[1]/input[1]
+  - type: plan
+    prompt: change the document title to "Midscene E2E Test Report"
+    yamlWorkflow: |
+      tasks:
+        - name: change the document title to "Midscene E2E Test Report"
+          flow:
+            - aiInput: Midscene E2E Test Report
+              locate: The document title field
+  - type: plan
+    prompt: click on the text editor area
+    yamlWorkflow: |
+      tasks:
+        - name: click on the text editor area
+          flow:
+            - aiTap: The text editor area where users can start writing
+  - type: plan
+    prompt: type "Test Results Summary" in the editor and press Enter twice
+    yamlWorkflow: |
+      tasks:
+        - name: type "Test Results Summary" in the editor and press Enter twice
+          flow:
+            - aiInput: Test Results Summary
+              locate: The main text editing area
+            - aiKeyboardPress: Enter
+            - sleep: 100
+  - type: plan
+    prompt: >-
+      type "All automated tests passed successfully using Midscene AI-powered
+      testing." in the editor and press Enter twice
+    yamlWorkflow: |
+      tasks:
+        - name: >-
+            type "All automated tests passed successfully using Midscene AI-powered
+            testing." in the editor and press Enter twice
+          flow:
+            - aiInput: >-
+                All automated tests passed successfully using Midscene AI-powered
+                testing.
+              locate: The main text editing area
+            - aiKeyboardPress: Enter
+            - sleep: 100
+  - type: plan
+    prompt: 'type "Test coverage: 95%" in the editor and press Enter'
+    yamlWorkflow: |
+      tasks:
+        - name: 'type "Test coverage: 95%" in the editor and press Enter'
+          flow:
+            - aiInput: 'Test coverage: 95%'
+              locate: The main text editing area
+            - aiKeyboardPress: Enter
+  - type: locate
+    prompt: The document title field
+    xpaths:
+      - /html/body/div[1]/div[1]/header[1]/div[1]/div[1]/input[1]
+  - type: plan
+    prompt: 'type "Performance: Excellent" in the editor and press Enter'
+    yamlWorkflow: |
+      tasks:
+        - name: 'type "Performance: Excellent" in the editor and press Enter'
+          flow:
+            - aiInput: 'Performance: Excellent'
+              locate: The main text editing area
+            - aiKeyboardPress: Enter
+  - type: plan
+    prompt: type "Test Results Summary" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: type "Test Results Summary" in the editor
+          flow:
+            - aiInput: Test Results Summary
+              locate: The main text editing area
+  - type: locate
+    prompt: The text 'Test Results Summary' in the editor
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[2]/div[1]/div[1]/p[1]/text()[1][normalize-space()="Test
+        Results Summary"]
+  - type: plan
+    prompt: triple click on the text "Test Results Summary" in the editor to select it
+    yamlWorkflow: |
+      tasks:
+        - name: triple click on the text "Test Results Summary" in the editor to select it
+          flow:
+            - aiTap: The text 'Test Results Summary' in the editor
+            - sleep: 100
+  - type: locate
+    prompt: The H1 button in the toolbar
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[1]/div[2]/button[1][normalize-space()="H1"]
+  - type: plan
+    prompt: click the H1 button in the toolbar
+    yamlWorkflow: |
+      tasks:
+        - name: click the H1 button in the toolbar
+          flow:
+            - aiTap: The H1 button in the toolbar
+  - type: plan
+    prompt: press Enter twice in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: press Enter twice in the editor
+          flow:
+            - aiKeyboardPress: Enter
+            - sleep: 100
+  - type: plan
+    prompt: >-
+      type "All automated tests passed successfully using Midscene AI-powered
+      testing." in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: >-
+            type "All automated tests passed successfully using Midscene AI-powered
+            testing." in the editor
+          flow:
+            - aiInput: >-
+                All automated tests passed successfully using Midscene AI-powered
+                testing.
+              locate: The main text editing area
+  - type: plan
+    prompt: press Enter twice in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: press Enter twice in the editor
+          flow:
+            - aiKeyboardPress: Enter
+            - sleep: 100
+  - type: plan
+    prompt: 'type "Test coverage: 95%" in the editor'
+    yamlWorkflow: |
+      tasks:
+        - name: 'type "Test coverage: 95%" in the editor'
+          flow:
+            - aiInput: 'Test coverage: 95%'
+              locate: The main text editing area
+  - type: locate
+    prompt: The bullet list button in the toolbar
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[1]/div[3]/button[1][normalize-space()="•
+        List"]
+  - type: plan
+    prompt: click the bullet list button in the toolbar
+    yamlWorkflow: |
+      tasks:
+        - name: click the bullet list button in the toolbar
+          flow:
+            - aiTap: The bullet list button in the toolbar

@@ -1,0 +1,32 @@
+midsceneVersion: 0.20.1
+cacheId: >-
+  rich-text-editor.spec.ts(Midscene-AI-Testing---Tauri-Rich-Text-Editor__Document-Save-and-Export__should-save-document)
+caches:
+  - type: plan
+    prompt: click on the text editor area
+    yamlWorkflow: |
+      tasks:
+        - name: click on the text editor area
+          flow:
+            - aiTap: The text editor area where content can be written
+  - type: plan
+    prompt: type "Content to save" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: type "Content to save" in the editor
+          flow:
+            - aiInput: Content to save
+              locate: The main text editing area
+  - type: locate
+    prompt: The Save button
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/header[1]/div[1]/div[2]/button[2][normalize-space()="💾
+        Save"]
+  - type: plan
+    prompt: click the Save button
+    yamlWorkflow: |
+      tasks:
+        - name: click the Save button
+          flow:
+            - aiTap: The Save button

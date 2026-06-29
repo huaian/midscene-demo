@@ -1,0 +1,18 @@
+{
+  "name": "midscene-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Midscene automated testing demo for Tauri Rich Text Editor",
+  "scripts": {
+    "test": "npx playwright test --config=playwright.config.ts",
+    "test:headed": "npx playwright test --config=playwright.config.ts --headed",
+    "test:debug": "npx playwright test --config=playwright.config.ts --debug",
+    "test:ui": "npx playwright test --config=playwright.config.ts --ui"
+  },
+  "devDependencies": {
+    "@midscene/web": "^0.20.0",
+    "@playwright/test": "^1.48.0",
+    "typescript": "^5.6.0",
+    "dotenv": "^16.4.0"
+  }
+}

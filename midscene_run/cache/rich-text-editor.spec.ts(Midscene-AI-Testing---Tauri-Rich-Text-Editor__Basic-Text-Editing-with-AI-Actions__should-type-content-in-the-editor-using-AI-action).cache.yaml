@@ -1,0 +1,19 @@
+midsceneVersion: 0.20.1
+cacheId: >-
+  rich-text-editor.spec.ts(Midscene-AI-Testing---Tauri-Rich-Text-Editor__Basic-Text-Editing-with-AI-Actions__should-type-content-in-the-editor-using-AI-action)
+caches:
+  - type: plan
+    prompt: click on the text editor area
+    yamlWorkflow: |
+      tasks:
+        - name: click on the text editor area
+          flow:
+            - aiTap: The text editor area where users can start writing
+  - type: plan
+    prompt: type "Hello from Midscene AI Testing!" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: type "Hello from Midscene AI Testing!" in the editor
+          flow:
+            - aiInput: Hello from Midscene AI Testing!
+              locate: The main text editing area

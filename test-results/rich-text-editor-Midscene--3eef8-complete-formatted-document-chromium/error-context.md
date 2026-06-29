@@ -1,0 +1,108 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: rich-text-editor.spec.ts >> Midscene AI Testing - Tauri Rich Text Editor >> End-to-End Document Workflow >> should create a complete formatted document
+- Location: tests/rich-text-editor.spec.ts:380:5
+
+# Error details
+
+```
+Test timeout of 60000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - heading "📝 Midscene Tauri Editor" [level=1] [ref=e7]
+        - generic [ref=e8]: "|"
+        - textbox "Document title" [ref=e9]: Midscene E2E Test Report
+        - generic [ref=e10]: Unsaved
+      - generic [ref=e11]:
+        - generic [ref=e12] [cursor=pointer]:
+          - checkbox "Toggle auto-save" [checked] [ref=e13]
+          - text: Auto-save
+        - button "New document" [ref=e14] [cursor=pointer]: New
+        - button "Save document" [ref=e15] [cursor=pointer]: 💾 Save
+        - button "Export as HTML" [ref=e16] [cursor=pointer]: Export HTML
+        - button "Export as Markdown" [ref=e17] [cursor=pointer]: Export MD
+  - main [ref=e18]:
+    - complementary [ref=e19]:
+      - heading "🔬 Midscene Automated Testing Demo" [level=2] [ref=e20]
+      - paragraph [ref=e21]: This is a Tauri-powered rich text editor built for Midscene E2E testing demonstration. Midscene can use AI to locate elements by natural language description and perform automated testing. Try editing text, formatting, adding links, images, and tables!
+      - generic [ref=e23]: "Editor features: Bold, Italic, Underline, Headings, Lists, Tables, Links, Images, Code blocks, Task lists"
+    - generic [ref=e24]:
+      - toolbar "Text formatting" [ref=e25]:
+        - generic [ref=e26]:
+          - button "Bold" [ref=e27] [cursor=pointer]:
+            - strong [ref=e28]: B
+          - button "Italic" [ref=e29] [cursor=pointer]:
+            - emphasis [ref=e30]: I
+          - button "Underline" [ref=e31] [cursor=pointer]: U
+          - button "Strikethrough" [ref=e32] [cursor=pointer]: S
+          - button "Highlight" [ref=e33] [cursor=pointer]: H
+          - button "Inline Code" [ref=e34] [cursor=pointer]: </>
+        - generic [ref=e35]:
+          - button "Heading 1" [ref=e36] [cursor=pointer]: H1
+          - button "Heading 2" [ref=e37] [cursor=pointer]: H2
+          - button "Heading 3" [ref=e38] [cursor=pointer]: H3
+        - generic [ref=e39]:
+          - button "Bullet List" [ref=e40] [cursor=pointer]: • List
+          - button "Ordered List" [ref=e41] [cursor=pointer]: 1. List
+          - button "Task List" [ref=e42] [cursor=pointer]: ☑ Task
+          - button "Blockquote" [ref=e43] [cursor=pointer]: ❝
+          - button "Code Block" [ref=e44] [cursor=pointer]: "{ }"
+        - generic [ref=e45]:
+          - button "Align Left" [ref=e46] [cursor=pointer]: ⬅
+          - button "Align Center" [ref=e47] [cursor=pointer]: ⬌
+          - button "Align Right" [ref=e48] [cursor=pointer]: ➡
+        - generic [ref=e49]:
+          - button "Add Link" [ref=e50] [cursor=pointer]: 🔗 Link
+          - button "Add Image" [ref=e51] [cursor=pointer]: 🖼 Image
+          - button "Add Table" [ref=e52] [cursor=pointer]: 📊 Table
+        - generic [ref=e53]:
+          - button "Undo" [ref=e54] [cursor=pointer]: ↩
+          - button "Redo" [disabled] [ref=e55] [cursor=pointer]: ↪
+      - list [ref=e59]:
+        - listitem [ref=e60]:
+          - paragraph [ref=e61]: "Test coverage: 95%"
+      - generic [ref=e62]:
+        - generic [ref=e63]: 3 words
+        - generic [ref=e64]: 22 characters
+    - generic [ref=e65]:
+      - generic "HTML preview" [ref=e66]:
+        - heading "📄 HTML Output" [level=3] [ref=e67]
+        - generic [ref=e68]: "<ul><li><p>Test coverage: 95%</p></li></ul>"
+      - generic "Text preview" [ref=e69]:
+        - heading "📝 Plain Text Output" [level=3] [ref=e70]
+        - generic [ref=e71]: "Test coverage: 95%"
+    - complementary "Test instructions" [ref=e72]:
+      - heading "🧪 Midscene Test Scenarios" [level=2] [ref=e73]
+      - generic [ref=e74]:
+        - generic [ref=e75]:
+          - text: 1. Text Editing
+          - list [ref=e76]:
+            - listitem [ref=e77]: Type content in the editor
+            - listitem [ref=e78]: Use toolbar to format text
+            - listitem [ref=e79]: Verify HTML/text output
+        - generic [ref=e80]:
+          - text: 2. Document Management
+          - list [ref=e81]:
+            - listitem [ref=e82]: Change document title
+            - listitem [ref=e83]: Save the document
+            - listitem [ref=e84]: Export as HTML/Markdown
+        - generic [ref=e85]:
+          - text: 3. AI-Powered Testing
+          - list [ref=e86]:
+            - listitem [ref=e87]: Midscene locates elements by description
+            - listitem [ref=e88]: Asserts content correctness
+            - listitem [ref=e89]: Validates UI interactions
+```

@@ -1,0 +1,44 @@
+midsceneVersion: 0.20.1
+cacheId: >-
+  rich-text-editor.spec.ts(Midscene-AI-Testing---Tauri-Rich-Text-Editor__Text-Formatting-with-AI-Toolbar-Actions__should-apply-bold-formatting)
+caches:
+  - type: plan
+    prompt: click on the text editor area
+    yamlWorkflow: |
+      tasks:
+        - name: click on the text editor area
+          flow:
+            - aiTap: The text editor area where content can be written
+  - type: plan
+    prompt: type "This is important text" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: type "This is important text" in the editor
+          flow:
+            - aiInput: This is important text
+              locate: The main text editing area
+  - type: locate
+    prompt: The word 'important' in the editor
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[2]/div[1]/div[1]/p[1]/text()[1][normalize-space()="This
+        is important text"]
+  - type: plan
+    prompt: select the word "important" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: select the word "important" in the editor
+          flow:
+            - aiTap: The word 'important' in the editor
+  - type: locate
+    prompt: The Bold button in the toolbar
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[1]/div[1]/button[1][normalize-space()="B"]
+  - type: plan
+    prompt: click the Bold button in the toolbar
+    yamlWorkflow: |
+      tasks:
+        - name: click the Bold button in the toolbar
+          flow:
+            - aiTap: The Bold button in the toolbar

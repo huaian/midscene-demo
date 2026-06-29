@@ -1,0 +1,80 @@
+midsceneVersion: 0.20.1
+cacheId: >-
+  rich-text-editor.spec.ts(Midscene-AI-Testing---Tauri-Rich-Text-Editor__List-Creation-with-AI__should-create-a-bullet-list)
+caches:
+  - type: plan
+    prompt: click on the text editor area
+    yamlWorkflow: |
+      tasks:
+        - name: click on the text editor area
+          flow:
+            - aiTap: The text editor area where content can be written
+  - type: plan
+    prompt: type "AI-powered element location" in the editor and press Enter
+    yamlWorkflow: |
+      tasks:
+        - name: type "AI-powered element location" in the editor and press Enter
+          flow:
+            - aiInput: AI-powered element location
+              locate: The main text editing area
+            - aiKeyboardPress: Enter
+  - type: plan
+    prompt: type "Natural language test writing" in the editor and press Enter
+    yamlWorkflow: |
+      tasks:
+        - name: type "Natural language test writing" in the editor and press Enter
+          flow:
+            - aiInput: Natural language test writing
+              locate: The main text editing area
+            - aiKeyboardPress: Enter
+  - type: plan
+    prompt: type "Visual understanding of UI" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: type "Visual understanding of UI" in the editor
+          flow:
+            - aiInput: Visual understanding of UI
+              locate: The main text editing area
+  - type: plan
+    prompt: type "AI-powered element location" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: type "AI-powered element location" in the editor
+          flow:
+            - aiInput: AI-powered element location
+              locate: The main text editing area
+  - type: locate
+    prompt: The bullet list button in the toolbar
+    xpaths:
+      - >-
+        /html/body/div[1]/div[1]/main[1]/div[2]/div[1]/div[3]/button[1][normalize-space()="•
+        List"]
+  - type: plan
+    prompt: click the bullet list button in the toolbar
+    yamlWorkflow: |
+      tasks:
+        - name: click the bullet list button in the toolbar
+          flow:
+            - aiTap: The bullet list button in the toolbar
+  - type: plan
+    prompt: press Enter in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: press Enter in the editor
+          flow:
+            - aiKeyboardPress: Enter
+  - type: plan
+    prompt: type "Natural language test writing" in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: type "Natural language test writing" in the editor
+          flow:
+            - aiInput: Natural language test writing
+              locate: The main text editing area
+  - type: plan
+    prompt: press Enter in the editor
+    yamlWorkflow: |
+      tasks:
+        - name: press Enter in the editor
+          flow:
+            - aiKeyboardPress: Enter

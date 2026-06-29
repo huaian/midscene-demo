@@ -1,0 +1,25 @@
+midsceneVersion: 0.20.1
+cacheId: >-
+  rich-text-editor.spec.ts(Midscene-AI-Testing---Tauri-Rich-Text-Editor__Document-Title-Management__should-change-document-title-using-AI)
+caches:
+  - type: locate
+    prompt: The document title field
+    xpaths:
+      - /html/body/div[1]/div[1]/header[1]/div[1]/div[1]/input[1]
+  - type: plan
+    prompt: change the document title to "Midscene Test Document"
+    yamlWorkflow: |
+      tasks:
+        - name: change the document title to "Midscene Test Document"
+          flow:
+            - aiTap: The document title area labeled 'Untitled Document'
+            - aiInput: Midscene Test Document
+              locate: The document title input field
+  - type: locate
+    prompt: The document title area labeled 'Untitled Document'
+    xpaths:
+      - /html/body/div[1]/div[1]/header[1]/div[1]/div[1]/input[1]
+  - type: locate
+    prompt: The document title input field
+    xpaths:
+      - /html/body/div[1]/div[1]/header[1]/div[1]/div[1]/input[1]
